@@ -5,3 +5,6 @@ __pycache__/
 .env.*
 node_modules/
 .DS_Store
+
+# Generated historical trade paths (restore with research/restore_paths.py)
+/dist/paths/

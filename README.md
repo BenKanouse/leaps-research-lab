@@ -4,12 +4,10 @@ Interactive historical options-only LEAPS research for SPY and QQQ, with 1,500 p
 
 ## Run locally
 
-No application build, backend, API key, database or Node.js dependency is needed.
-
-The full source and data are in `leaps-research-lab.zip`. After cloning this repository, extract the archive into the repository root before running the site.
+No application build, backend, API key, database or Node.js dependency is needed. Restore the precomputed historical data (a one-time setup step) before serving the dashboard.
 
 ```sh
-python -m zipfile -e leaps-research-lab.zip .
+python research/restore_paths.py
 python -m http.server 8000 --directory dist
 ```
 
@@ -19,7 +17,8 @@ Visit http://localhost:8000. Use an HTTP server rather than opening the HTML dir
 
 - `dist/index.html`, `dist/styles.css`, `dist/app.js`: dashboard UI.
 - `dist/grid.js`, `dist/qqq-grid.js`: precomputed historical summaries.
-- `dist/paths/`: compressed trade-path files.
+- `data/historical-paths.tar.gz`: generated trade-path dataset only.
+- `research/restore_paths.py`: restores the data to `dist/paths/`.
 - `dist/vendor/`: bundled D3 library and license.
 - `research/`: original research scripts and data-source manifests.
 
@@ -27,5 +26,5 @@ The options data source is [options-dataset-hist](https://github.com/anahatsingh
 
 ## Hosting
 
-Serve the contents of `dist/` at the desired site root using any static web server.
+After restoring the historical data, serve the contents of `dist/` at the desired site root using any static web server.
 Keep the repository private until you verify the third-party market data's redistribution terms and the relevant library licenses. No automatic public deployment is configured.

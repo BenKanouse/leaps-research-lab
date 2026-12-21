@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#132c3c"/>
+<title>QQQ LEAPS Research Lab</title>
+<meta name="description" content="Explore 1,500 historical QQQ and SPY options-only LEAPS backtests."/>
+<link rel="stylesheet" href="styles.css?v=5"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="LEAPS Research Lab"><span class="brand-icon" aria-hidden="true">↗</span><span>LEAPS <span class="brand-accent">LAB</span></span></a>
+    <span class="dataset"><span class="dataset-dot"></span> Historical research <span class="header-divider">·</span> <span id="le-header-years">2011–2025</span></span>
+  </div>
+</header>
+<main id="leaps-lab">
+  <div class="page-heading"><div><h1 id="le-title">QQQ LEAPS Research Lab</h1><p>Analyze historical LEAPS trades and the growth of an isolated options account.</p></div><div class="data-count"><strong>750</strong><span id="le-count-label">QQQ backtests</span></div></div>
+  <div class="workspace">
+    <aside class="config">
+      <div class="panel-heading"><h2>Strategy settings</h2><button type="button" id="le-reset" class="reset">Reset baseline</button></div>
+      <div class="le-controls" aria-label="Strategy parameters">
+        <label for="le-symbol">Underlying ETF<select class="form-select" id="le-symbol"><option value="QQQ" selected>QQQ — Nasdaq-100</option><option value="SPY">SPY — S&P 500</option></select></label>
+        <label for="le-tenor">Initial expiration<select class="form-select" id="le-tenor"><option value="12">12 months</option><option value="18">18 months</option><option value="24" selected>24 months</option><option value="36">36 months</option></select></label>
+        <label for="le-strike"><span id="le-strike-label">Strike / QQQ price</span><select class="form-select" id="le-strike"><option value="80">80% (ITM)</option><option value="90">90% (ITM)</option><option value="95">95% (ITM)</option><option value="100" selected>100% (ATM)</option><option value="105">105% (5% OTM)</option><option value="110">110% (10% OTM)</option><option value="115">115% (15% OTM)</option><option value="120">120% (20% OTM)</option><option value="125">125% (25% OTM)</option><option value="130">130% (30% OTM)</option></select></label>
+        <label for="le-target">Take-profit return<select class="form-select" id="le-target"><option value="30">+30%</option><option value="50">+50%</option><option value="65" selected>+65%</option><option value="100">+100%</option><option value="0">None</option></select></label>
+        <label for="le-roll">Roll when remaining<select class="form-select" id="le-roll"><option value="3">3 months</option><option value="6">6 months</option><option value="9">9 months</option><option value="12" selected>12 months</option></select></label>
+      </div>
+      <p class="strike-note">Strike levels are targets, not exact fills. The engine selects available historical contracts within 6 percentage points of the target.</p>
+      <div class="assumptions"><h3>Fixed assumptions</h3><dl><div><dt>Starting LEAPS capital</dt><dd>$50,000</dd></div><div><dt>Holdings</dt><dd>LEAPS + cash only</dd></div><div><dt>Entry frequency</dt><dd>Monthly</dd></div><div><dt>Staged entry budget</dt><dd>¼ of account value</dd></div><div><dt>Profit reinvestment</dt><dd>Immediate</dd></div><div><dt>Commission / side</dt><dd>$0.65</dd></div></dl><p>No stock or ETF holdings. No additional deposits or withdrawals. Uninvested cash earns 0%. Unfilled monthly budgets accumulate. Historical purchases execute at the ask and sales at the bid, with strict quote and size filters.</p></div>
+    </aside>
+    <div class="results">
+      <p class="le-alert" id="le-alert" role="alert" hidden></p>
+      <div class="stat-grid" aria-live="polite">
+        <div class="stat"><div class="stat-label">Average net trade return</div><div class="stat-number purple" id="le-avg">+65.21%</div><span>Equal weight per closed fill</span></div>
+        <div class="stat"><div class="stat-label">Profitable fills</div><div class="stat-number teal" id="le-win">92.67%</div><span>Realized winners</span></div>
+        <div class="stat"><div class="stat-label">LEAPS-only CAGR</div><div class="stat-number" id="le-cagr">46.92%</div><span>Options + idle cash; full test period</span></div>
+      </div>
+      <section class="portfolio-context" aria-label="Options account context">
+        <div class="comparison-stats"><div><span>Since first purchase CAGR</span><strong id="le-active-cagr">46.92%</strong></div><div><span>Ending account balance</span><strong id="le-ending">$14.43M</strong></div><div><span>Maximum drawdown</span><strong id="le-max-dd" class="negative">−95.51%</strong></div></div>
+        <p>LEAPS-only CAGR compounds the isolated account from $50,000 over <strong id="le-period-label">Mar 23, 2011 – Dec 12, 2025</strong>, including uninvested cash. The since-first-purchase CAGR starts at the preceding session, so it excludes the initial wait for qualifying quotes. The trade chart below measures each closed fill against its own premium, not the account balance.</p>
+        <p class="quote-warning" id="le-quote-warning" hidden></p>
+      </section>
+      <section class="chart-panel">
+        <div class="chart-heading"><div><h2>Trade value over time</h2><p>Each closed fill starts at $100 and stops when sold.</p></div><span class="chart-unit">USD</span></div>
+        <div class="path-stats" aria-label="Trade path summary"><div><span>Average winner</span><strong class="path-positive" id="le-path-winner">—</strong></div><div><span>Average loser</span><strong class="path-negative" id="le-path-loser">—</strong></div><div><span>Median hold</span><strong id="le-path-hold">—</strong></div></div>
+        <p class="path-status" id="le-path-status" role="status">Loading individual trade paths…</p>
+        <div class="le-legend" aria-label="Toggle chart series">
+          <button type="button" data-series="paths" aria-pressed="true"><span class="le-swatch single-path"></span>Individual fills</button>
+          <button type="button" data-series="profitExit" aria-pressed="true"><span class="exit-swatch profit-exit"></span><span id="le-exit-profit-label">Profit exits</span></button>
+          <button type="button" data-series="rollExit" aria-pressed="true"><span class="exit-swatch roll-exit"></span><span id="le-exit-roll-label">Roll exits</span></button>
+          <button type="button" data-series="expiryExit" aria-pressed="true" id="le-expiry-legend" hidden><span class="exit-swatch expiry-exit"></span><span id="le-exit-expiry-label">Expiration exits</span></button>
+          <button type="button" data-series="full" aria-pressed="true"><span class="le-swatch" style="background:var(--viz-series-2)"></span>All fills mean</button>
+          <button type="button" data-series="median" aria-pressed="true"><span class="le-swatch" style="background:var(--viz-series-1)"></span>Remaining median</button>
+          <button type="button" data-series="outer" aria-pressed="true"><span class="le-swatch band" style="background:var(--viz-series-1);opacity:.18"></span>10–90%</button>
+          <button type="button" data-series="inner" aria-pressed="true"><span class="le-swatch band" style="background:var(--viz-series-1);opacity:.40"></span>25–75%</button>
+          <button type="button" id="le-target-legend" data-series="target" aria-pressed="true"><span class="le-swatch target"></span>Profit target</button>
+        </div>
+        <div class="le-chart" id="le-chart">
+          <svg class="le-svg" id="le-svg" role="img" aria-label="Historical option value percentile bands and average returns"></svg>
+          <div class="le-tooltip" id="le-tooltip" role="tooltip" hidden></div>
+        </div>
+        <div class="le-chart" id="le-count-chart"><svg class="le-svg" id="le-count-svg" role="img" aria-label="Closed historical fills remaining over time"></svg></div>
+        <div class="chart-note"><strong>How to read:</strong> Each thin gray line is one actual closed fill, ending at its executed sale value. Green dots mark profit-triggered sales; orange diamonds mark roll sales. Select legend items to hide or show them. The purple mean retains sale proceeds for illustration; the teal bands and median include only unsold fills (while ≥10 remain). The line chart is per-fill, not account growth. Aggregate series are sampled every 14 calendar days and at the last exit; individual paths use the interval shown above. All exits use their exact dates and realized proceeds.</div>
+      </section>
+      <section class="metrics-panel"><div class="chart-heading"><h2>Options trade and account statistics</h2><button id="le-export" class="reset" type="button">Download CSV</button></div>
+        <table class="stat-table"><tbody id="le-table"></tbody></table>
+      </section>
+      <footer><strong>Source and limitations</strong><p><span id="le-data-description">Philipp D. Dubach historical QQQ options dataset, March 2011–December 2025.</span> Trade-level statistics exclude open positions, while the LEAPS account includes their marked bid value. The isolated account starts at $50,000, has no outside cash flows, holds no ETF shares, and reinvests in options where qualifying quotes are available. The account can lose most or all of its starting capital. 750 valid combinations per ticker were backtested in advance (1,500 total); strike targets use a ±6 percentage-point selection tolerance and actual moneyness can differ by the following day’s fill. A sparse strike or tenor may have few trades or long periods with capital held only in cash. Missing or invalid quotes are carried for at most five trading sessions, then marked at zero until a valid quote returns. This conservative model convention (not a recorded market price) can exaggerate drawdowns and distort daily return metrics. Stale quotes cannot execute. The two tickers have different starting dates, so their full-history CAGRs are not directly comparable. Exploring this historical sample is not an out-of-sample prediction.</p><a href="https://github.com/anahatsingh-ui/options-dataset-hist" target="_blank" rel="noopener noreferrer">Original options dataset</a></footer>
+    </div>
+  </div>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="grid.js?v=5"></script>
+<script src="qqq-grid.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
