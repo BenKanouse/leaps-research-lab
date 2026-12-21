@@ -6,7 +6,10 @@ Interactive historical options-only LEAPS research for SPY and QQQ, with 1,500 p
 
 No application build, backend, API key, database or Node.js dependency is needed.
 
+The full source and data are in `leaps-research-lab.zip`. After cloning this repository, extract the archive into the repository root before running the site.
+
 ```sh
+python -m zipfile -e leaps-research-lab.zip .
 python -m http.server 8000 --directory dist
 ```
 
