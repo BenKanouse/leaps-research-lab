@@ -1,0 +1,26 @@
+{
+  "rows": 15345882,
+  "quote_days": 3700,
+  "calls": 7672920,
+  "bad_quotes": 34297,
+  "zero_bids": 1106992,
+  "past_expiry": 0,
+  "bad_call_delta": 1532,
+  "duplicate_rows": 0,
+  "start": "2011-03-23",
+  "end": "2025-12-15",
+  "missing_exchange_dates": [
+    "2015-12-04",
+    "2016-01-14",
+    "2018-11-06",
+    "2019-09-03",
+    "2020-06-23",
+    "2021-11-04"
+  ],
+  "non_session_quote_dates": [],
+  "exchange_sessions": 3706,
+  "long_universe_rows": 3805261,
+  "stale_long_quote_rows": 48144,
+  "economically_implausible_asks": 4029,
+  "source_commit": "37f6c456fe1a4775c875673fb8ef907d5cd2fd66"
+}

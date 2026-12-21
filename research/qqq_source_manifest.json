@@ -1,0 +1,82 @@
+[
+  {
+    "name": "options_2011.parquet",
+    "size": 7271151,
+    "sha": "6d73b23d9e58cce54e2a6b3a855ad38cc2af37c1"
+  },
+  {
+    "name": "options_2012.parquet",
+    "size": 10197428,
+    "sha": "5c120074bda89db62022212f59c65daa81f232d2"
+  },
+  {
+    "name": "options_2013.parquet",
+    "size": 12257488,
+    "sha": "4df0007d3f5e152514a8da00889cf65583c73044"
+  },
+  {
+    "name": "options_2014.parquet",
+    "size": 18615540,
+    "sha": "074840f5bc5938226860eae54c87cb521be7e52b"
+  },
+  {
+    "name": "options_2015.parquet",
+    "size": 17841650,
+    "sha": "042c9c371ed85486824e9f0d686110306f514063"
+  },
+  {
+    "name": "options_2016.parquet",
+    "size": 17307631,
+    "sha": "b695a8a8d04809fa650f746c825609a855643349"
+  },
+  {
+    "name": "options_2017.parquet",
+    "size": 22352523,
+    "sha": "cddbca28253fc96455e9cc6f756e8c0d8f43385e"
+  },
+  {
+    "name": "options_2018.parquet",
+    "size": 29215815,
+    "sha": "4a130fe579ee141c5836ccaaf093c0cb752ebb19"
+  },
+  {
+    "name": "options_2019.parquet",
+    "size": 30998008,
+    "sha": "95386cb37a6b1ca757e7fd6a0b0fd458c91e04ca"
+  },
+  {
+    "name": "options_2020.parquet",
+    "size": 59412637,
+    "sha": "9d7abe1144c55e0091d28eca61deec4ac72393a5"
+  },
+  {
+    "name": "options_2021.parquet",
+    "size": 74224966,
+    "sha": "3488cffd498a8851861a8dca7d1849a748bc759d"
+  },
+  {
+    "name": "options_2022.parquet",
+    "size": 69941736,
+    "sha": "e9bcb16986835e3eba304300aeb6d6a8ed56bbe9"
+  },
+  {
+    "name": "options_2023.parquet",
+    "size": 71647343,
+    "sha": "bbaa5aeefc54c76628142a6e95c7424995049063"
+  },
+  {
+    "name": "options_2024.parquet",
+    "size": 82434832,
+    "sha": "40c1c2fd986da9b5bcf363cd44c9d5ac3eecc8c3"
+  },
+  {
+    "name": "options_2025.parquet",
+    "size": 85765453,
+    "sha": "e92ad6b5c2e757d2c869f747a94853e630142cbf"
+  },
+  {
+    "name": "underlying_prices.parquet",
+    "size": 332454,
+    "sha": "f3a892bc4c88c692900b5c0071322c6db408996a"
+  }
+]
