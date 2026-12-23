@@ -27,4 +27,8 @@ The options data source is [options-dataset-hist](https://github.com/anahatsingh
 ## Hosting
 
 After restoring the historical data, serve the contents of `dist/` at the desired site root using any static web server.
-Keep the repository private until you verify the third-party market data's redistribution terms and the relevant library licenses. No automatic public deployment is configured.
+
+The dashboard is published at [LEAPS Research Lab](https://benkanouse.github.io/leaps-research-lab/). GitHub Actions runs `research/restore_paths.py` and publishes `dist/` automatically when the site files, dataset archive, restore script, or deployment workflow change on `master`.
+
+Review the third-party market data's redistribution terms and relevant library licenses before redistributing or reusing the supplied datasets.
+
